@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard estadístico de Loto SuperPremio Honduras.">
+  <title>Loto HN | SuperPremio Estadístico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-glow glow-1"></div>
+  <div class="page-glow glow-2"></div>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">LOTO</span>
+        <span class="brand-copy">
+          <strong>SuperPremio HN</strong>
+          <small>Estadística & Probabilidad</small>
+        </span>
+      </a>
+
+      <nav>
+        <a href="#premio">Premio</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#analisis">Estadísticas</a>
+        <a class="nav-cta" href="#generador">Generar números</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">SUPERPREMIO · HONDURAS</span>
+          <h1>Una forma más visual de analizar tus números.</h1>
+          <p class="lead">
+            Consulta premios, impuestos, resultados recientes y genera una combinación
+            basada en estadísticas históricas.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#generador">Generar combinación</a>
+            <a class="btn btn-ghost" href="#resultados">Ver resultados</a>
+          </div>
+
+          <div class="hero-mini-stats">
+            <div>
+              <span>Combinaciones posibles</span>
+              <strong>1,107,568</strong>
+            </div>
+            <div>
+              <span>Números disponibles</span>
+              <strong>01–33</strong>
+            </div>
+            <div>
+              <span>Números a elegir</span>
+              <strong>6</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="live-pill"><span></span> Datos de SuperPremio</div>
+          <p class="panel-label">Último número ganador</p>
+          <div class="balls hero-balls" id="latestBalls"></div>
+          <p class="latest-date" id="latestDate"></p>
+
+          <div class="prize-preview">
+            <div>
+              <span>Jugada sencilla</span>
+              <strong>Monto pendiente de verificar</strong>
+            </div>
+            <div class="double">
+              <span>Jugada doble</span>
+              <strong>Monto pendiente de verificar</strong>
+            </div>
+          </div>
+
+          <div class="panel-note">
+            <span>Premios mostrados según la página oficial consultada.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="premio">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">PREMIO ACTUAL</span>
+          <h2>¿Cuánto recibe realmente el ganador?</h2>
+          <p>
+            Para premios iguales o superiores a L 30,000, el reglamento indica una retención del 10%.
+          </p>
+        </div>
+
+        <div class="jackpot-grid">
+          <article class="jackpot-card blue-card">
+            <div class="card-topline">
+              <span class="tag">JUGADA SENCILLA</span>
+              <span class="multiplier">1×</span>
+            </div>
+            <p class="gross-label">Premio bruto</p>
+            <div class="jackpot-amount">Monto pendiente de verificar</div>
+
+            <div class="tax-breakdown">
+              <div><span>Impuesto estimado (10%)</span><strong>Pendiente</strong></div>
+              <div class="net-line"><span>Premio neto estimado</span><strong>Pendiente</strong></div>
+            </div>
+          </article>
+
+          <article class="jackpot-card orange-card">
+            <div class="card-topline">
+              <span class="tag">JUGADA DOBLE</span>
+              <span class="multiplier">2×</span>
+            </div>
+            <p class="gross-label">Premio bruto</p>
+            <div class="jackpot-amount">Monto pendiente de verificar</div>
+
+            <div class="tax-breakdown">
+              <div><span>Impuesto estimado (10%)</span><strong>Pendiente</strong></div>
+              <div class="net-line"><span>Premio neto estimado</span><strong>Pendiente</strong></div>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon">%</div>
+            <h3>Retención fiscal</h3>
+            <p>
+              El cálculo es estimado con base en una retención del 10% para premios
+              desde L 30,000.
+            </p>
+            <a href="https://loto.hn/ImagesSV/documentos/REGLAMENTO%20Loto%20SuperPremio.pdf" target="_blank" rel="noopener">
+              Ver reglamento oficial →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-results" id="resultados">
+      <div class="container">
+        <div class="section-title split">
+          <div>
+            <span class="eyebrow">HISTORIAL RECIENTE</span>
+            <h2>Últimos resultados</h2>
+          </div>
+          <p>Resultados utilizados como muestra para el análisis estadístico.</p>
+        </div>
+
+        <div class="results-grid" id="resultsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="analisis">
+      <div class="container">
+        <div class="section-title split light-title">
+          <div>
+            <span class="eyebrow">ANÁLISIS</span>
+            <h2>¿Qué números están apareciendo más?</h2>
+          </div>
+          <p>
+            Frecuencia no significa predicción. Los sorteos son independientes y todos
+            los números conservan la misma probabilidad teórica.
+          </p>
+        </div>
+
+        <div class="analysis-grid">
+          <article class="glass-card">
+            <div class="glass-title">
+              <span>Números calientes</span>
+              <small>Más frecuentes</small>
+            </div>
+            <div class="rank-list" id="hotNumbers"></div>
+          </article>
+
+          <article class="glass-card">
+            <div class="glass-title">
+              <span>Números fríos</span>
+              <small>Menos frecuentes</small>
+            </div>
+            <div class="rank-list" id="coldNumbers"></div>
+          </article>
+
+          <article class="probability-card">
+            <span class="prob-badge">PROBABILIDAD REAL</span>
+            <div class="prob-big">1</div>
+            <div class="prob-separator">entre</div>
+            <div class="prob-number">1,107,568</div>
+            <p>
+              Probabilidad de acertar una combinación exacta de 6 números entre 33.
+            </p>
+          </article>
+        </div>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <span class="mini-label">FRECUENCIA POR NÚMERO</span>
+              <h3>Apariciones dentro de la muestra</h3>
+            </div>
+            <span class="chart-badge" id="drawCountBadge"></span>
+          </div>
+          <div class="bar-chart" id="frequencyChart"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section generator-section" id="generador">
+      <div class="container generator-wrap">
+        <div class="generator-copy">
+          <span class="eyebrow">GENERADOR ESTADÍSTICO</span>
+          <h2>Tu combinación sugerida</h2>
+          <p>
+            El algoritmo pondera frecuencia reciente, números atrasados, balance
+            par/impar y distribución entre rangos.
+          </p>
+
+          <label class="select-label">
+            Estrategia
+            <select id="strategy">
+              <option value="balanced">Balanceada</option>
+              <option value="hot">Priorizar calientes</option>
+              <option value="cold">Priorizar atrasados</option>
+              <option value="random">Aleatoria pura</option>
+            </select>
+          </label>
+
+          <button class="btn btn-generate" id="generateBtn">
+            Generar nueva combinación
+          </button>
+        </div>
+
+        <div class="prediction-panel">
+          <div class="prediction-top">
+            <div>
+              <span class="prediction-kicker">PRÓXIMA COMBINACIÓN</span>
+              <h3>Sugerencia estadística</h3>
+            </div>
+            <span class="score-ring" id="balanceScore">—</span>
+          </div>
+
+          <div class="balls prediction-balls" id="predictionBalls"></div>
+
+          <div class="reason-grid" id="predictionReasons"></div>
+
+          <div class="warning-box">
+            <strong>Importante:</strong>
+            esta herramienta no puede predecir el sorteo. Cada combinación exacta
+            mantiene una probabilidad de 1 entre 1,107,568.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <strong>SuperPremio Estadística HN</strong>
+        <p>Proyecto independiente. No afiliado oficialmente a LOTELHSA.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://loto.hn/?pag=super_premio" target="_blank" rel="noopener">Loto Honduras</a>
+        <a href="https://loto.hn/ImagesSV/documentos/REGLAMENTO%20Loto%20SuperPremio.pdf" target="_blank" rel="noopener">Reglamento</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
