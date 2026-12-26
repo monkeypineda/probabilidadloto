@@ -1,0 +1,6 @@
+[build]
+  publish = "public"
+  # Le dice a la página de qué repositorio leer los resultados.
+  command = "echo \"window.REPO='$REPOSITORY_URL';window.RAMA='$BRANCH'\" > public/repo.js"
+  # Si solo cambiaron los resultados, no se vuelve a publicar (no gasta créditos).
+  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)public/datos.json'"

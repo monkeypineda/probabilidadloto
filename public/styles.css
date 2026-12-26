@@ -278,3 +278,23 @@ footer{background:#06142b;color:#c4d2e7;padding:30px 0}
   .footer-content{display:block}
   .footer-links{margin-top:14px;flex-wrap:wrap}
 }
+
+/* Datos automáticos */
+.net-line [data-v]{font-weight:800}
+.suggested .ball{background:linear-gradient(135deg,var(--orange),var(--yellow))}
+.latest-date a,.panel-note a{color:#fff;text-decoration:underline}
+.panel-note,.latest-date{font-size:13px;color:#b9c9e2}
+.info-card .prizeDate{margin:10px 0 0}
+.info-card input{border:1px solid #8793a7;border-radius:13px;padding:12px 14px;background:#fff;color:var(--text);font:inherit;font-size:16px;width:100%}
+.score-ring{flex:none;align-content:center}
+.score-ring small{display:block;font-size:10px;font-weight:600;line-height:1}
+.picks{position:relative;z-index:2;margin-top:26px}
+.picks h3{margin:0 0 6px;font-size:18px}
+.picks p{font-size:13px;line-height:1.55;color:#b9c9e2;margin:0 0 14px}
+#picks .balls{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);gap:8px}
+#picks .ball{width:40px;height:40px;font-size:14px;background:#fff}
+#backtest{margin-top:12px}
+@media(max-width:700px){
+  .hero-balls,.prediction-balls,#picks .balls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .hero-balls .ball,.prediction-balls .ball,#picks .ball{width:100%;height:auto;aspect-ratio:1;font-size:16px}
+}

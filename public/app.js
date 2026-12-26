@@ -1,34 +1,4 @@
-const draws = [
-  {date:"24 Oct 2026", numbers:[2,5,8,23,25,30]},
-  {date:"03 Oct 2026", numbers:[4,7,11,17,20,22]},
-  {date:"30 Sep 2026", numbers:[5,9,11,20,31,33]},
-  {date:"26 Sep 2026", numbers:[9,10,20,30,31,32]},
-  {date:"23 Sep 2026", numbers:[10,12,15,22,23,28]},
-  {date:"19 Sep 2026", numbers:[3,9,10,13,18,29]},
-  {date:"16 Sep 2026", numbers:[3,7,12,13,15,18]},
-  {date:"12 Sep 2026", numbers:[6,13,14,21,25,33]},
-  {date:"09 Sep 2026", numbers:[1,2,8,23,24,25]},
-  {date:"05 Sep 2026", numbers:[9,12,18,20,23,26]},
-  {date:"02 Sep 2026", numbers:[3,7,14,18,25,31]},
-  {date:"29 Ago 2026", numbers:[7,10,18,21,26,30]},
-  {date:"26 Ago 2026", numbers:[3,9,14,16,18,19]},
-  {date:"22 Ago 2026", numbers:[10,13,16,19,21,26]},
-  {date:"19 Ago 2026", numbers:[16,20,27,29,30,33]},
-  {date:"15 Ago 2026", numbers:[5,8,16,25,26,30]},
-  {date:"12 Ago 2026", numbers:[8,9,13,15,24,27]},
-  {date:"08 Ago 2026", numbers:[1,4,5,10,20,28]},
-  {date:"05 Ago 2026", numbers:[5,10,20,21,30,32]},
-  {date:"01 Ago 2026", numbers:[2,5,7,8,14,22]},
-  {date:"29 Jul 2026", numbers:[7,10,22,23,25,30]},
-  {date:"25 Jul 2026", numbers:[13,17,20,30,31,33]},
-  {date:"22 Jul 2026", numbers:[8,10,12,21,22,30]},
-  {date:"18 Jul 2026", numbers:[5,11,15,22,27,29]},
-  {date:"15 Jul 2026", numbers:[8,11,15,18,19,29]},
-  {date:"11 Jul 2026", numbers:[1,4,13,19,21,33]},
-  {date:"08 Jul 2026", numbers:[6,8,13,17,24,26]},
-  {date:"04 Jul 2026", numbers:[4,5,11,15,20,33]},
-  {date:"01 Jul 2026", numbers:[1,4,6,18,19,20]}
-];
+let draws = []; // se cargan de datos.json, del más nuevo al más viejo
 
 const $ = id => document.getElementById(id);
 const ballHTML = n => `<span class="ball">${String(n).padStart(2,"0")}</span>`;
@@ -159,7 +129,7 @@ function generatePrediction(){
   const balance=distributionScore(selected);
 
   $("predictionBalls").innerHTML=selected.map(ballHTML).join("");
-  $("balanceScore").textContent=`${balance}%`;
+  $("balanceScore").innerHTML=`${balance}%<small>balance</small>`;
 
   const reasons=[
     `Balance: ${odd} impares / ${6-odd} pares.`,
@@ -173,10 +143,59 @@ function generatePrediction(){
   $("predictionReasons").innerHTML=reasons.map(r=>`<div class="reason">${r}</div>`).join("");
 }
 
-$("generateBtn").addEventListener("click",generatePrediction);
-$("strategy").addEventListener("change",generatePrediction);
+const MESES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const fecha=f=>{const [a,m,d]=f.split("-");return `${d} ${MESES[m-1]} ${a}`;};
+const L=n=>"L\u00a0"+Math.round(n).toLocaleString("en-US");
 
-renderLatest();
-renderResults();
-renderStats();
-generatePrediction();
+function renderPrize(s,d){
+  for(const [k,x] of [["s",Modelo.neto(s)],["d",Modelo.neto(d)]]){
+    const v={bruto:L(x.bruto),imp:"−"+L(x.impuesto),neto:L(x.neto)};
+    for(const c in v) document.querySelectorAll(`[data-v="${k}-${c}"]`).forEach(e=>e.textContent=v[c]);
+  }
+}
+
+function nextDraw(){ // miércoles y sábado, 9 p. m. de Honduras (UTC-6)
+  const h=new Date(Date.now()-6*36e5);
+  if(h.getUTCHours()>=21) h.setUTCDate(h.getUTCDate()+1);
+  while(![3,6].includes(h.getUTCDay())) h.setUTCDate(h.getUTCDate()+1);
+  return `${DIAS[h.getUTCDay()]} ${fecha(h.toISOString().slice(0,10))}`;
+}
+
+function start(datos){
+  const {sorteos,premio}=datos;
+  draws=sorteos.map(s=>({date:fecha(s.fecha),numbers:s.numeros}));
+  renderLatest();
+  renderResults();
+  renderStats();
+  generatePrediction();
+
+  $("nextDate").textContent=nextDraw();
+  const picks=Modelo.sugerir(sorteos);
+  $("heroSuggestion").innerHTML=picks[0].map(ballHTML).join("");
+  $("picks").innerHTML=picks.map(p=>`<div class="balls">${p.map(ballHTML).join("")}</div>`).join("");
+
+  renderPrize(premio.sencillo,premio.doble);
+  document.querySelectorAll(".prizeDate").forEach(e=>e.innerHTML=`Premio publicado el ${fecha(premio.fecha)}. <a href="https://loto.hn/?pag=super_premio" target="_blank" rel="noopener">Ver el actual en loto.hn</a>`);
+  $("otherPrize").addEventListener("input",e=>{
+    const n=Number(e.target.value.replace(/\D/g,""));
+    e.target.value=n?n.toLocaleString("en-US"):"";
+    n?renderPrize(n,n*2):renderPrize(premio.sencillo,premio.doble);
+  });
+
+  $("generateBtn").addEventListener("click",generatePrediction);
+  $("strategy").addEventListener("change",generatePrediction);
+
+  setTimeout(()=>{
+    const p=Modelo.prueba(sorteos);
+    $("backtest").textContent=`Prueba con los últimos ${p.sorteos} sorteos: estas jugadas habrían acertado en promedio ${p.promedio.toFixed(2)} números de 6. Al azar se esperan ${p.azar.toFixed(2)}.`;
+  },50);
+}
+
+const leer=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok) throw new Error(r.status);return r.json();});
+async function cargar(){
+  const m=(window.REPO||"").match(/github\.com[/:]([^/]+)\/([^/]+?)(?:\.git)?\/?$/);
+  if(m) try{return await leer(`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${window.RAMA||"main"}/public/datos.json`);}catch{}
+  return leer("datos.json");
+}
+cargar().then(start).catch(()=>{$("latestDate").textContent="No se pudieron cargar los datos. Recargá la página.";});

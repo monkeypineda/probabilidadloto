@@ -71,19 +71,23 @@
           <div class="balls hero-balls" id="latestBalls"></div>
           <p class="latest-date" id="latestDate"></p>
 
+          <p class="panel-label">Sugerencia para el <span id="nextDate">próximo sorteo</span></p>
+          <div class="balls hero-balls suggested" id="heroSuggestion"></div>
+          <p class="latest-date">Cada jugada tiene la misma probabilidad: 1 en 1,107,568. <a href="#generador">Ver más sugerencias</a></p>
+
           <div class="prize-preview">
             <div>
               <span>Jugada sencilla</span>
-              <strong>Monto pendiente de verificar</strong>
+              <strong><b data-v="s-bruto">—</b></strong>
             </div>
             <div class="double">
               <span>Jugada doble</span>
-              <strong>Monto pendiente de verificar</strong>
+              <strong><b data-v="d-bruto">—</b></strong>
             </div>
           </div>
 
           <div class="panel-note">
-            <span>Premios mostrados según la página oficial consultada.</span>
+            <span class="prizeDate"></span>
           </div>
         </div>
       </div>
@@ -106,11 +110,11 @@
               <span class="multiplier">1×</span>
             </div>
             <p class="gross-label">Premio bruto</p>
-            <div class="jackpot-amount">Monto pendiente de verificar</div>
+            <div class="jackpot-amount"><b data-v="s-bruto">—</b></div>
 
             <div class="tax-breakdown">
-              <div><span>Impuesto estimado (10%)</span><strong>Pendiente</strong></div>
-              <div class="net-line"><span>Premio neto estimado</span><strong>Pendiente</strong></div>
+              <div><span>Impuesto estimado (10%)</span><strong data-v="s-imp">—</strong></div>
+              <div class="net-line"><span>Premio neto estimado</span><strong data-v="s-neto">—</strong></div>
             </div>
           </article>
 
@@ -120,11 +124,11 @@
               <span class="multiplier">2×</span>
             </div>
             <p class="gross-label">Premio bruto</p>
-            <div class="jackpot-amount">Monto pendiente de verificar</div>
+            <div class="jackpot-amount"><b data-v="d-bruto">—</b></div>
 
             <div class="tax-breakdown">
-              <div><span>Impuesto estimado (10%)</span><strong>Pendiente</strong></div>
-              <div class="net-line"><span>Premio neto estimado</span><strong>Pendiente</strong></div>
+              <div><span>Impuesto estimado (10%)</span><strong data-v="d-imp">—</strong></div>
+              <div class="net-line"><span>Premio neto estimado</span><strong data-v="d-neto">—</strong></div>
             </div>
           </article>
 
@@ -138,6 +142,10 @@
             <a href="https://loto.hn/ImagesSV/documentos/REGLAMENTO%20Loto%20SuperPremio.pdf" target="_blank" rel="noopener">
               Ver reglamento oficial →
             </a>
+            <label class="select-label" for="otherPrize">¿Cambió el premio? Escribí el de la jugada sencilla
+              <input id="otherPrize" inputmode="numeric" autocomplete="off" placeholder="1,500,000">
+            </label>
+            <p class="prizeDate"></p>
           </article>
         </div>
       </div>
@@ -249,6 +257,13 @@
 
           <div class="reason-grid" id="predictionReasons"></div>
 
+          <div class="picks">
+            <h3>5 jugadas según los últimos sorteos</h3>
+            <p>Usan un modelo bayesiano con más peso en lo reciente y 3,000 jugadas simuladas. Cambian con cada resultado nuevo.</p>
+            <div id="picks"></div>
+            <p id="backtest"></p>
+          </div>
+
           <div class="warning-box">
             <strong>Importante:</strong>
             esta herramienta no puede predecir el sorteo. Cada combinación exacta
@@ -272,6 +287,8 @@
     </div>
   </footer>
 
+  <script src="modelo.js"></script>
+  <script src="repo.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

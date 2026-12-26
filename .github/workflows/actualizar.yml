@@ -1,0 +1,33 @@
+name: Actualizar resultados
+on:
+  schedule: # hora UTC; Honduras es UTC-6
+    - cron: '35 3,4,6 * * 4,0'   # noches de miércoles y sábado: 9:35, 10:35 y 12:35
+    - cron: '20 14 * * *'        # repaso diario, 8:20 a. m.
+  workflow_dispatch:
+    inputs:
+      premio:
+        description: 'Premio de la jugada SENCILLA en lempiras (opcional). Ejemplo: 1500000'
+        required: false
+permissions:
+  contents: write
+concurrency: actualizar
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node scripts/actualizar.mjs
+        env:
+          PREMIO: ${{ inputs.premio }}
+      - name: Guardar si hubo cambios
+        if: always()
+        run: |
+          git diff --quiet public/datos.json && exit 0
+          git config user.name "actualizador"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Nuevo resultado o premio" public/datos.json
+          git push
